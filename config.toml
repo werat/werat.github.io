@@ -16,6 +16,7 @@ disableKinds = ["taxonomy", "term"]
   license_url = "https://github.com/werat/werat.github.io/blob/main/LICENSE"
   keywords = ["blog", "developer", "personal"]
   since = 2017
+  description = "Notes on developer tools, debuggers, wine and other low-level things"
 
 [params.goatCounter]
   code = "werat-dev"
