@@ -17,6 +17,7 @@ disableKinds = ["taxonomy", "term"]
   keywords = ["blog", "developer", "personal"]
   since = 2017
   description = "Notes on developer tools, debuggers, wine and other low-level things"
+  images = ["img/bear.jpg"]
 
 [params.goatCounter]
   code = "werat-dev"

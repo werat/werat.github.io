@@ -25,8 +25,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png"><!-- 180×180 -->
   <link rel="manifest" href="/manifest.webmanifest">
 
-  {{ $style := resources.Get "css/main.css" }}
-  <link rel="stylesheet" href="{{ $style.RelPermalink }}" />
+  {{ $style := resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
 
   {{ hugo.Generator }}
 </head>

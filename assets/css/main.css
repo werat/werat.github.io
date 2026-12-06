@@ -1,13 +1,8 @@
-/*
-Workaround for a weird iOS text rendering issue -- https://stackoverflow.com/q/65849072
-*/
-@media screen and (max-device-width: 480px) {
-    body {
-        -webkit-text-size-adjust: none;
-    }
-}
-
 body {
+    /* Workaround for a weird iOS text rendering issue -- https://stackoverflow.com/q/65849072 */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+
     display: flex;
     flex-direction: column;
     line-height: 1.5em;
@@ -124,8 +119,28 @@ article>header>.title {
 
 .heading-link {
     font-size: 90%;
-    margin-left: 0.2rem;
+    margin-left: 0.4rem;
+    color: #b0b0b0;
     text-decoration: none;
+}
+
+.heading-link:hover,
+.heading-link:focus {
+    color: #1565c0;
+    text-decoration: none;
+}
+
+/* On devices with a mouse, only show the link when hovering the heading.
+   Touch screens can't hover, so there it stays visible. */
+@media (hover: hover) {
+    .heading-link {
+        opacity: 0;
+    }
+
+    :hover>.heading-link,
+    .heading-link:focus {
+        opacity: 1;
+    }
 }
 
 .posted-on {
@@ -261,7 +276,7 @@ code {
 
 p code,
 li code {
-    white-space: nowrap;
+    overflow-wrap: anywhere;
     padding: 2px 4px;
     margin: 0px 2px;
 
