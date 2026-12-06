@@ -2,9 +2,6 @@ baseURL = "https://werat.dev/"
 title = "werat.dev"
 disableKinds = ["taxonomy", "term"]
 
-[services.disqus]
-  shortname = "werat-github-io"
-
 [permalinks]
   posts = "/blog/:slug/"
 

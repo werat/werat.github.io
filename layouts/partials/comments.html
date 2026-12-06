@@ -1,0 +1,8 @@
+{{- /* Archived comments, stored in data/comments/<slug>.json (imported from Disqus). */}}
+{{- with index hugo.Data.comments .Slug }}
+<section class="comments" id="comments">
+  <h2>Comments</h2>
+  <p class="comments-note">These comments were imported from Disqus, which this blog used to use. Commenting is closed.</p>
+  {{ partial "comment-thread.html" (dict "all" . "parent" "") }}
+</section>
+{{- end }}

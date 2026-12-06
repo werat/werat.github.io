@@ -1,0 +1,16 @@
+{{- $all := .all }}
+{{- with where .all "parent" .parent }}
+<ol class="comment-list">
+  {{- range . }}
+  <li class="comment" id="comment-{{ .id }}">
+    <div class="comment-meta">
+      <span class="comment-author">{{ if .profileUrl }}<a href="{{ .profileUrl }}" rel="nofollow">{{ .author }}</a>{{ else }}{{ .author }}{{ end }}</span>
+      {{- if .isPostAuthor }} <span class="comment-badge">author</span>{{ end }}
+      · <a href="#comment-{{ .id }}"><time datetime="{{ .date }}">{{ time.Format "January 2, 2006" .date }}</time></a>
+    </div>
+    <div class="comment-body">{{ .message | safeHTML }}</div>
+    {{- partial "comment-thread.html" (dict "all" $all "parent" .id) }}
+  </li>
+  {{- end }}
+</ol>
+{{- end }}

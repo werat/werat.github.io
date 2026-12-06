@@ -274,8 +274,7 @@ code {
         monospace;
 }
 
-p code,
-li code {
+:not(pre) > code {
     overflow-wrap: anywhere;
     padding: 2px 4px;
     margin: 0px 2px;
@@ -296,4 +295,64 @@ a.footnote-ref::before {
 
 a.footnote-ref::after {
     content: ']';
+}
+
+.comments {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e8ec;
+}
+
+.comments-note {
+    color: #828282;
+}
+
+.comment-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.comment {
+    margin-top: 1.5rem;
+}
+
+.comment .comment-list {
+    padding-left: 1rem;
+    border-left: 2px solid #e5e8ec;
+}
+
+.comment-meta {
+    color: #828282;
+}
+
+.comment-meta a {
+    color: inherit;
+}
+
+.comment-author {
+    font-weight: 600;
+    color: #212121;
+}
+
+.comment-meta .comment-author a {
+    color: #212121;
+}
+
+.comment-badge {
+    font-size: 75%;
+    padding: 0 0.4rem;
+    border: 1px solid #1565c0;
+    border-radius: 4px;
+    color: #1565c0;
+}
+
+.comment-body p,
+.comment-body pre,
+.comment-body blockquote {
+    margin: 0.5rem 0;
+}
+
+.comment:target > .comment-meta .comment-author {
+    background-color: #fff3b0;
 }

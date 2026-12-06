@@ -9,11 +9,6 @@
 
     {{ .Content }}
 
-    <!-- Enable disqus for one single post as for legacy backwards compatibility. -->
-    {{ if (eq .Title "Happy ssh agent forwarding for tmux/screen") }}
-    <footer>
-      {{ partial "disqus.html" . }}
-    </footer>
-    {{ end }}
+    {{ partial "comments.html" . }}
   </article>
 {{ end }}

@@ -1,0 +1,254 @@
+[
+  {
+    "id": "3556708511",
+    "parent": "",
+    "date": "2017-10-08T05:38:55Z",
+    "author": "mvnjpy",
+    "profileUrl": "https://disqus.com/by/mvnjpy/",
+    "isPostAuthor": false,
+    "message": "<p>Would it be safe to put the ssh_auth_sock symlink into somewhere like /tmp instead of ~/.ssh?</p>"
+  },
+  {
+    "id": "3556915688",
+    "parent": "3556708511",
+    "date": "2017-10-08T11:39:12Z",
+    "author": "werat",
+    "profileUrl": "https://disqus.com/by/werat/",
+    "isPostAuthor": true,
+    "message": "<p>In terms of security it's the same, but it can lead to collisions if there are other users on the server. You can try to solve this by using something like \"ssh_auth_sock_$USER\".<br>You should also note that /tmp is a \"shared\" directory and can be basically cleaned up at any moment. It's probably not a problem though, because your ssh-agent socket most likely is also there.</p>"
+  },
+  {
+    "id": "3802486324",
+    "parent": "",
+    "date": "2018-03-14T09:32:39Z",
+    "author": "bzamecnik",
+    "profileUrl": "https://disqus.com/by/bzamecnik/",
+    "isPostAuthor": false,
+    "message": "<p>Thanks for a nice tutorial. I've been running into this problem a lot. However, when I try this I get error from .ssh/rc:</p><pre><code>.ssh/rc: 3: .ssh/rc: [[: not found</code></pre><p>It looks like it's not interpreted by bash, although <a href=\"https://docstore.mik.ua/orelly/networking_2ndEd/ssh/ch08_04.htm\">it should be</a>. The solution for me was to put it into a separate script and call it from .ssh/rc via bash:</p><pre><code># ~/.ssh/rc\nbash ~/bin/make_ssh_auth_symlink</code></pre><p>Another problem is that tmux doesn't source my .tmux.conf after attaching to a detached process. When I create a new window, it is sourced, however.</p>"
+  },
+  {
+    "id": "3802517104",
+    "parent": "3802486324",
+    "date": "2018-03-14T09:43:13Z",
+    "author": "werat",
+    "profileUrl": "https://disqus.com/by/werat/",
+    "isPostAuthor": true,
+    "message": "<p>`~/.ssh/rc` is processed by your login shell. Maybe you have something than does not understand [[?</p>"
+  },
+  {
+    "id": "3890878815",
+    "parent": "3802486324",
+    "date": "2018-05-08T11:02:18Z",
+    "author": "werat",
+    "profileUrl": "https://disqus.com/by/werat/",
+    "isPostAuthor": true,
+    "message": "<p>JFYI, I updated ~/.ssh/rc to make it sh compatible</p>"
+  },
+  {
+    "id": "4235828765",
+    "parent": "",
+    "date": "2018-12-11T20:15:54Z",
+    "author": "Imran",
+    "profileUrl": "https://disqus.com/by/mrani/",
+    "isPostAuthor": false,
+    "message": "<p>This didn't work for me -- I'm not sure exactly why, but I did find I could get it work with this (which doesn't have your optimization for lsyncd):</p><p>.ssh/rc:</p><pre><code>ln -sf $SSH_AUTH_SOCK ~/.ssh/ssh_auth_sock</code></pre><p>.tmux.conf</p><pre><code># Remove SSH_AUTH_SOCK from environment pass through.\nset -g update-environment \"SSH_ASKPASS WINDOWID SSH_CONNECTION XAUTHORITY\"\nsetenv -g SSH_AUTH_SOCK $HOME/.ssh/ssh_auth_sock</code></pre>"
+  },
+  {
+    "id": "4510115269",
+    "parent": "",
+    "date": "2019-06-20T22:14:06Z",
+    "author": "Baroobob",
+    "profileUrl": "https://disqus.com/by/Baroobob/",
+    "isPostAuthor": false,
+    "message": "<p>Thanks for taking the time to share this. I realize this was written two years ago so maybe something has changed. After setting this up on a CentOS 7 server, SSH_AUTH_SOCK does get updated for new windows / panes, but ssh forwarding still doesn't work for the old windows / panes. When I check SSH_AUTH_SOCK with env it shows something like /tmp/ssh-nx1OfyYZXx/agent.20918 instead of ~/.ssh/ssh_auth_sock so it seems like the .ssh/rc script is following the link when setting the variable.</p>"
+  },
+  {
+    "id": "4533418398",
+    "parent": "4510115269",
+    "date": "2019-07-09T21:33:59Z",
+    "author": "werat",
+    "profileUrl": "https://disqus.com/by/werat/",
+    "isPostAuthor": true,
+    "message": "<p>Unfortunately I don't have CentOS 7 to check this, but sounds strange. Are you sure you have corrent ~/.tmux.conf (or ~/.screenrc)? This is the file that should update the SSH_AUTH_SOCK env variable.</p>"
+  },
+  {
+    "id": "4534286027",
+    "parent": "4533418398",
+    "date": "2019-07-10T15:36:34Z",
+    "author": "Baroobob",
+    "profileUrl": "https://disqus.com/by/Baroobob/",
+    "isPostAuthor": false,
+    "message": "<p>This is my tmux.conf:</p><p># change leader key to control-space bar<br>set-option -g prefix C-Space</p><p># don't remember what this is supposed to do<br>set-option -sg escape-time 10</p><p># setup mouse wheel to scroll through terminal buffer<br>#set -g mouse on<br>set-window-option -g mode-mouse on</p><p># get terminal colors back<br>#set-option -g default-terminal \"screen-256color\"<br>set -g default-terminal 'screen-256color'<br>set -ga terminal-overrides ',screen-256color:Tc'</p><p># update ssh forwarding env variable for new windows / panes<br># set -g update-environment \"SSH_AUTH_SOCK\"</p><p># create a symlink so ssh forwarding never breaks<br># this depends on .ssh/rc file<br>set-environment -g 'SSH_AUTH_SOCK' ~/.ssh/ssh_auth_sock</p>"
+  },
+  {
+    "id": "4637464996",
+    "parent": "",
+    "date": "2019-10-02T17:47:38Z",
+    "author": "DRosser",
+    "profileUrl": "https://disqus.com/by/douglasrosser/",
+    "isPostAuthor": false,
+    "message": "<p>I'm on what seems to be a very old version of tmux (1.8) where set-environment doesn't seem to work at all. Workaround is to just put \"export SSH_AUTH_SOCK=~/.ssh/ssh_auth_sock\" in .bashrc. This does have the side-effect of modifying SSH_AUTH_SOCK outside of tmux sessions, but I don't think (knock on wood) there are any security implications with this.</p>"
+  },
+  {
+    "id": "4638362193",
+    "parent": "4637464996",
+    "date": "2019-10-03T11:22:06Z",
+    "author": "werat",
+    "profileUrl": "https://disqus.com/by/werat/",
+    "isPostAuthor": true,
+    "message": "<p>I have a feeling this might have conflicts with what happens in ~/.ssh/rc. But if it works, it works! :)</p>"
+  },
+  {
+    "id": "4669644314",
+    "parent": "4534286027",
+    "date": "2019-10-29T06:26:19Z",
+    "author": "Sergio",
+    "profileUrl": "https://disqus.com/by/disqus_mmvNmukLRm/",
+    "isPostAuthor": false,
+    "message": "<p>Did you solve it?</p>"
+  },
+  {
+    "id": "4670231197",
+    "parent": "",
+    "date": "2019-10-29T17:39:25Z",
+    "author": "Sergio",
+    "profileUrl": "https://disqus.com/by/disqus_mmvNmukLRm/",
+    "isPostAuthor": false,
+    "message": "<p>This works but if you need that your script in the detached terminal establish a new connection with different hosts and you don't want to store the ssh keys in that machine?</p>"
+  },
+  {
+    "id": "4670241538",
+    "parent": "4670231197",
+    "date": "2019-10-29T17:47:10Z",
+    "author": "werat",
+    "profileUrl": "https://disqus.com/by/werat/",
+    "isPostAuthor": true,
+    "message": "<p>I'm not sure I understand the question. The whole point of ssh-agent forwarding is to avoid storing your ssh keys on a remote machine.</p><p>This article explains how to transparently \"repair\" ssh-agent forwarding in tmux/screen sessions after the disconnect. Basically when you're doing <code>git push ssh://</code>, you <b>are</b> establishing an SSH connection to some other host. So if everything works correctly, you should be able to do that.</p>"
+  },
+  {
+    "id": "4670290070",
+    "parent": "4670241538",
+    "date": "2019-10-29T18:22:57Z",
+    "author": "Sergio",
+    "profileUrl": "https://disqus.com/by/disqus_mmvNmukLRm/",
+    "isPostAuthor": false,
+    "message": "<p>Client -&gt; Bastion Host -&gt; Several Machines</p><p>If I run in the bastion host a script in a tmux or screen session that performs for host in all the hosts in my network ssh &lt;host&gt; 'df -h'</p><p>The command works only for the time that I am attached to the Bastion Host even with the detached session. <br>My keys are not stored in the machine and the script performs a new SSH connection for each new host and it does not reuse the existing one. The script starts to get Permission Denied for all the other hosts.<br>If all the commands that the scripts performs are performed across the same host I don't see the problem but I start to see the problem if the script issues a command via ssh to other hosts and I close the terminal window</p><p>Thank you very much for your blog post in any case I learned something</p>"
+  },
+  {
+    "id": "4670404544",
+    "parent": "4669644314",
+    "date": "2019-10-29T19:51:31Z",
+    "author": "Baroobob",
+    "profileUrl": "https://disqus.com/by/Baroobob/",
+    "isPostAuthor": false,
+    "message": "<p>tmux automatically updates several environment variables, including SSH_AUTH_SOCK so I added this to my .tmux.conf:</p><pre><code>set -g update-environment \"DISPLAY SSH_AGENT_PID SSH_CONNECTION WINDOWID XAUTHORITY\"</code></pre><p>excluding SSH_AUTH_SOCK from the list so it does not get updated and remains set to ~/.ssh/ssh_auth_sock</p>"
+  },
+  {
+    "id": "4671290543",
+    "parent": "4670290070",
+    "date": "2019-10-30T13:42:58Z",
+    "author": "werat",
+    "profileUrl": "https://disqus.com/by/werat/",
+    "isPostAuthor": true,
+    "message": "<blockquote>The command works only for the time that I am attached to the Bastion Host even with the detached session.</blockquote><p>Oh, are you trying to execute your command in the \"background\", while you've disconnected from the Bastion host? That will not work. When the ssh connection is created the key is provided by the ssh-agent, that is running on your machine (the \"client\" in your terms). If the client is disconnected from the bastion host, then the bastion host no longer has access to the ssh keys.</p>"
+  },
+  {
+    "id": "4672288270",
+    "parent": "4671290543",
+    "date": "2019-10-31T06:15:42Z",
+    "author": "Sergio",
+    "profileUrl": "https://disqus.com/by/disqus_mmvNmukLRm/",
+    "isPostAuthor": false,
+    "message": "<p>Yes I got it, it can not work in that way. <br>I was wondering if it is safe to have a machine in a VPC that has ssh keys to perform SSH connections to all the others or if this kind of problem should be solved at a higher level where you would have a sort of web application on each node that would authenticate the client and from there would expose a set of available commands</p>"
+  },
+  {
+    "id": "4679387905",
+    "parent": "",
+    "date": "2019-11-06T09:02:37Z",
+    "author": "Luke Gorrie",
+    "profileUrl": "https://disqus.com/by/lukegorrie/",
+    "isPostAuthor": false,
+    "message": "<p>Thanks for the great blog!</p>"
+  },
+  {
+    "id": "4706357028",
+    "parent": "",
+    "date": "2019-11-29T12:58:13Z",
+    "author": "eggbean",
+    "profileUrl": "https://disqus.com/by/jason404/",
+    "isPostAuthor": false,
+    "message": "<p>After seeing comments here from <a href=\"#comment-4235828765\">Imran</a> and <a href=\"#comment-4670404544\">Baroobob</a> and #tmux on Freenode IRC, I would recommend <i><b>removing </b></i>only SSH_AUTH_SOCK from the default update-environment:</p><pre><code>$ cat ~/.tmux.conf\nset-option -g update-environment \"DISPLAY KRB5CCNAME SSH_ASKPASS \\\n        SSH_AGENT_PID SSH_CONNECTION WINDOWID XAUTHORITY\" \nset-environment -g SSH_AUTH_SOCK $HOME/.ssh/ssh_auth_sock</code></pre>"
+  },
+  {
+    "id": "4875076583",
+    "parent": "4706357028",
+    "date": "2020-04-14T22:05:43Z",
+    "author": "eggbean",
+    "profileUrl": "https://disqus.com/by/jason404/",
+    "isPostAuthor": false,
+    "message": "<p>These are all the variables that tmux updates,apart from the one we need to remove.  They all get updated by default, so adding this setting only updates the ones that are included:</p><pre><code>$ cat ~/.tmux.conf\nset -g update-environment \"DBUS_SESSION_BUS_ADDRESS DESKTOP_SESSION DISPLAY \\\n    GNOME_KEYRING_CONTROL GNOME_KEYRING_PID GPG_AGENT_INFO GPG_AGENT_INFO \\\n    ORIGCOLORTERM ORIGTERM SESSION_MANAGER SSH_AGENT_PID SSH_CONNECTION \\\n    WINDOWID XAUTHORITY XDG_SESSION_COOKIE XDG_SESSION_PATH\" # removes SSH_AUTH_SOCK\nset-environment -g SSH_AUTH_SOCK $HOME/.ssh/ssh_auth_sock</code></pre>"
+  },
+  {
+    "id": "4895446934",
+    "parent": "",
+    "date": "2020-04-30T05:16:59Z",
+    "author": "Klas Mattsson",
+    "profileUrl": "https://disqus.com/by/disqus_5VLntJQfvD/",
+    "isPostAuthor": false,
+    "message": "<p>For some reason the tmux conf never works for me.<br>However, the following should always work.<br>RC as above is great, then just add:<br>SSH_AUTH_SOCK=~/.ssh/ssh_auth_sock<br>To your .${shell}rc and you should be good to go.</p>"
+  },
+  {
+    "id": "5047083317",
+    "parent": "",
+    "date": "2020-08-27T08:48:56Z",
+    "author": "Маятчи Ҁязиде'мѧи",
+    "profileUrl": "https://disqus.com/by/disqus_QJThfDd5Ae/",
+    "isPostAuthor": false,
+    "message": "<p>Creating a ~/.ssh/rc file breaks X11 forwarding if you don't take precautions (i.e. run xauth from the rc script). Finding this just cost me over an hour. See 'man sshd' and look for 'SSHRC' for details.</p><p>There's really no need to use ~/.ssh/rc for this. You can just use your shell's rc file for this, if you make sure to only update the symlink when you're not in a tmux session.</p><p><code>if [ -z \"$TMUX\" ]; then .....; fi</code></p>"
+  },
+  {
+    "id": "5059496279",
+    "parent": "5047083317",
+    "date": "2020-09-05T21:48:05Z",
+    "author": "werat",
+    "profileUrl": "https://disqus.com/by/werat/",
+    "isPostAuthor": true,
+    "message": "<p>Thanks for figuring this out! I don't use X11 forwarding, so I didn't have this issue. I've added a note with your advice to the blog post.</p>"
+  },
+  {
+    "id": "5094532496",
+    "parent": "4895446934",
+    "date": "2020-10-02T17:16:25Z",
+    "author": "Phil",
+    "profileUrl": "https://disqus.com/by/disqus_Eq3tiBmhCC/",
+    "isPostAuthor": false,
+    "message": "<p>Yeah, it never worked for me either (set-environment doesn't seem to do anything for me if the var is already set).  I got away with only modifying ~/.bashrc (see below) since this gets sourced when a tmux session starts.</p><pre><code>if [ -z ${TMUX+x} ]; then\n    # Not in a TMUX session\n    if [ ! -S ~/.ssh/ssh_auth_sock ] &amp;&amp; [ -S \"$SSH_AUTH_SOCK\" ]; then\n        ln -sf $SSH_AUTH_SOCK ~/.ssh/ssh_auth_sock\n    fi\nelse\n    # In TMUX session\n    export SSH_AUTH_SOCK=~/.ssh/ssh_auth_sock\nfi</code></pre>"
+  },
+  {
+    "id": "5256327363",
+    "parent": "",
+    "date": "2021-02-06T01:19:28Z",
+    "author": "Terry Eminhizer",
+    "profileUrl": "https://disqus.com/by/terry_eminhizer/",
+    "isPostAuthor": false,
+    "message": "<p>LOL watch out everyone.  This was clearly the work of a Gnome!<br>&lt; Much love to all the SP fans out there, and thanks to the author for an informative post! &gt;</p>"
+  },
+  {
+    "id": "5275583447",
+    "parent": "5047083317",
+    "date": "2021-02-19T23:08:29Z",
+    "author": "haqk",
+    "profileUrl": "https://disqus.com/by/haqk/",
+    "isPostAuthor": false,
+    "message": "<p>The reason ~/.bashrc will fail for existing open tmux panes is obviously because ~/.bashrc <i>will not be sourced</i> if no new bash session is opened eg. when just attaching to an existing tmux session.</p><p>~/.ssh/rc does not have this limitation. The original solution is still the most robust, including code to ensure X11 forwarding works.</p><pre><code>if [ ! -S ~/.ssh/ssh_auth_sock ] &amp;&amp; [ -S \"$SSH_AUTH_SOCK\" ]; then\n    ln -sf $SSH_AUTH_SOCK ~/.ssh/ssh_auth_sock\nfi\n\n# Taken from the sshd(8) manpage.\nif read proto cookie &amp;&amp; [ -n \"$DISPLAY\" ]; then\n        if [ `echo $DISPLAY | cut -c1-10` = 'localhost:' ]; then\n                # X11UseLocalhost=yes\n                echo add unix:`echo $DISPLAY |\n                    cut -c11-` $proto $cookie\n        else\n                # X11UseLocalhost=no\n                echo add $DISPLAY $proto $cookie\n        fi | xauth -q -\nfi</code></pre>"
+  },
+  {
+    "id": "5854573788",
+    "parent": "4875076583",
+    "date": "2022-05-11T19:04:03Z",
+    "author": "Jonathan Wheeler",
+    "profileUrl": "https://disqus.com/by/jonathanewheeler/",
+    "isPostAuthor": false,
+    "message": "<p>Bingo! Thank you. This should ideally be incorporated into this post.</p>"
+  }
+]
