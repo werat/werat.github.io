@@ -83,3 +83,7 @@ disableKinds = ["taxonomy", "term"]
   name = "Projects"
   weight = 4
   url = "projects/"
+
+[security]
+  # Allow raw .html content files (e.g. content/encoding-explorer.html).
+  allowContent = ['! ^text/org$']
