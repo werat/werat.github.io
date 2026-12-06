@@ -1,8 +1,62 @@
-<!doctype html><html lang=en><head><title>Encoding Explorer | Andy Hippo</title><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=author content="Andy Hippo"><meta name=description content="
+<!doctype html><html lang=en><head><title>Encoding Explorer | Andy Hippo</title><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=author content="Andy Hippo"><meta name=description content='
 
 
   Explore how text is represented in Unicode and in different encodings. All byte values are shown in
-    hex."><meta name=keywords content="blog,developer,personal,encodings,unicode,utf-8,utf-16,utf-32"><link rel=me href=https://mastodon.social/@werat><meta name=twitter:card content="summary"><meta name=twitter:title content="Encoding Explorer"><meta name=twitter:description content="Explore how text is represented in Unicode and in different encodings. All byte values are shown in hex."><meta property="og:url" content="https://werat.dev/encoding-explorer/"><meta property="og:site_name" content="werat.dev"><meta property="og:title" content="Encoding Explorer"><meta property="og:description" content="Explore how text is represented in Unicode and in different encodings. All byte values are shown in hex."><meta property="og:locale" content="en"><meta property="og:type" content="article"><link rel=canonical href=https://werat.dev/encoding-explorer/><link rel=alternate type=application/rss+xml title=werat.dev href=https://werat.dev/index.xml><link rel=icon href=/favicon.ico sizes=any><link rel=apple-touch-icon href=/apple-touch-icon.png><link rel=manifest href=/manifest.webmanifest><link rel=stylesheet href=/css/main.css><meta name=generator content="Hugo 0.148.2"></head><body><header class=nav-header><nav><span class=nav-title><a href=/>werat.dev</a>
+    hex.
+
+  
+    
+    
+      
+        你好
+        👨‍🚀
+        Соба́ка
+        €
+      
+    
+  
+
+  
+    
+      Unicode Code Points
+      This shows the number assigned by the Unicode standard to each character. Learn more
+      
+    
+
+    
+      UTF-8
+      Encodes each code point into a sequence of one to four 8-bit units. ASCII characters are represented using a
+        single byte, which makes it pretty efficient for typical text. Learn
+          more
+      
+      
+    
+
+    
+      UTF-16 (Big-Endian)
+      Encodes each code point into a sequence of one to two 16-bit units. Characters outside the Basic
+        Multilingual Plane require a "surrogate pair" of two units (4 bytes total). Learn
+          more
+      
+    
+
+    
+      UTF-32 (Big-Endian)
+      A fixed-width encoding that uses exactly 4 bytes for every character. Learn
+          more
+      
+    
+  
+
+
+  
+'><meta name=keywords content="blog,developer,personal,encodings,unicode,utf-8,utf-16,utf-32"><link rel=me href=https://mastodon.social/@werat><meta name=twitter:card content="summary"><meta name=twitter:title content="Encoding Explorer"><meta name=twitter:description content='Explore how text is represented in Unicode and in different encodings. All byte values are shown in hex.
+你好 👨‍🚀 Соба́ка € Unicode Code Points This shows the number assigned by the Unicode standard to each character. Learn more
+UTF-8 Encodes each code point into a sequence of one to four 8-bit units. ASCII characters are represented using a single byte, which makes it pretty efficient for typical text. Learn more UTF-16 (Big-Endian) Encodes each code point into a sequence of one to two 16-bit units. Characters outside the Basic Multilingual Plane require a "surrogate pair" of two units (4 bytes total). Learn more
+UTF-32 (Big-Endian) A fixed-width encoding that uses exactly 4 bytes for every character. Learn more'><meta property="og:url" content="https://werat.dev/encoding-explorer/"><meta property="og:site_name" content="werat.dev"><meta property="og:title" content="Encoding Explorer"><meta property="og:description" content='Explore how text is represented in Unicode and in different encodings. All byte values are shown in hex.
+你好 👨‍🚀 Соба́ка € Unicode Code Points This shows the number assigned by the Unicode standard to each character. Learn more
+UTF-8 Encodes each code point into a sequence of one to four 8-bit units. ASCII characters are represented using a single byte, which makes it pretty efficient for typical text. Learn more UTF-16 (Big-Endian) Encodes each code point into a sequence of one to two 16-bit units. Characters outside the Basic Multilingual Plane require a "surrogate pair" of two units (4 bytes total). Learn more
+UTF-32 (Big-Endian) A fixed-width encoding that uses exactly 4 bytes for every character. Learn more'><meta property="og:locale" content="en"><meta property="og:type" content="article"><link rel=canonical href=https://werat.dev/encoding-explorer/><link rel=alternate type=application/rss+xml title=werat.dev href=https://werat.dev/index.xml><link rel=icon href=/favicon.ico sizes=any><link rel=apple-touch-icon href=/apple-touch-icon.png><link rel=manifest href=/manifest.webmanifest><link rel=stylesheet href=/css/main.css><meta name=generator content="Hugo 0.171.1"></head><body><header class=nav-header><nav><span class=nav-title><a href=/>werat.dev</a>
 </span><a href=/about/>About</a>
 <a href=/posts/>Blog</a>
 <a href=/talks/>Talks</a>
@@ -15,6 +69,6 @@ single byte, which makes it pretty efficient for typical text. <a href=https://e
 more</a></p><div id=output-utf8 class="output-display font-mono"></div></div><div class=output-card><h2>UTF-16 (Big-Endian)</h2><p>Encodes each code point into a sequence of one to two 16-bit units. Characters outside the Basic
 Multilingual Plane require a "surrogate pair" of two units (4 bytes total). <a href=https://en.wikipedia.org/wiki/UTF-16 target=_blank rel="noopener noreferrer">Learn
 more</a></p><div id=output-utf16 class="output-display font-mono"></div></div><div class=output-card><h2>UTF-32 (Big-Endian)</h2><p>A fixed-width encoding that uses exactly 4 bytes for every character. <a href=https://en.wikipedia.org/wiki/UTF-32 target=_blank rel="noopener noreferrer">Learn
-more</a></p><div id=output-utf32 class="output-display font-mono"></div></div></section><script>const textInput=document.getElementById("text-input"),exampleButtons=document.querySelectorAll(".example-btn"),outputDisplays=document.querySelectorAll(".output-display"),outputCodepoints=document.getElementById("output-codepoints"),outputUtf8=document.getElementById("output-utf8"),outputUtf16=document.getElementById("output-utf16"),outputUtf32=document.getElementById("output-utf32"),specialCharMap={" ":"SPACE","	":"TAB","\n":"LF","\r":"CR"," ":"NBSP","​":"ZWSP","‌":"ZWNJ","‍":"ZWJ","️":"VS16"};function bytesToHexString(e){return!e||e.length===0?"":Array.from(e).map(e=>e.toString(16).toUpperCase().padStart(2,"0")).join(" ")}function createCharSegment(e,t){const s=document.createElement("span");s.className="char-segment";const n=document.createElement("span");specialCharMap[e]?(n.className="special-char-display",n.textContent=specialCharMap[e]):(n.className="char-display",n.textContent=e);const o=document.createElement("span");return o.className="byte-display font-mono",o.textContent=t,s.appendChild(n),s.appendChild(o),s}function updateRepresentations(){const e=textInput.value,t=e.length>0;if(document.getElementById("main-body").dataset.hasInput=t,outputDisplays.forEach(e=>e.innerHTML=""),!t)return;for(const t of e){const n=t.codePointAt(0),i=n.toString(16).toUpperCase().padStart(4,"0");outputCodepoints.appendChild(createCharSegment(t,`U+${i}`));const a=(new TextEncoder).encode(t);outputUtf8.appendChild(createCharSegment(t,bytesToHexString(a)));const o=[];for(let e=0;e<t.length;e++){const n=t.charCodeAt(e);o.push(n>>8),o.push(n&255)}outputUtf16.appendChild(createCharSegment(t,bytesToHexString(o)));const s=[];s.push(n>>24&255),s.push(n>>16&255),s.push(n>>8&255),s.push(n&255),outputUtf32.appendChild(createCharSegment(t,bytesToHexString(s)))}}textInput.addEventListener("input",function(){updateRepresentations();const e=new URL(window.location);e.searchParams.set("q",textInput.value),window.history.replaceState({},"",e)}),exampleButtons.forEach(e=>{e.addEventListener("click",t=>{t.preventDefault();const n=e.dataset.example;textInput.value=n,textInput.focus(),textInput.dispatchEvent(new Event("input"))})}),window.addEventListener("DOMContentLoaded",()=>{const t=new URLSearchParams(window.location.search),e=t.get("q");e!==0[0]&&(textInput.value=e),updateRepresentations()})</script></div></article></main><footer>© 2017 - 2025 <a href=mailto:weratt@gmail.com>Andy Hippo</a>
+more</a></p><div id=output-utf32 class="output-display font-mono"></div></div></section><script>const textInput=document.getElementById("text-input"),exampleButtons=document.querySelectorAll(".example-btn"),outputDisplays=document.querySelectorAll(".output-display"),outputCodepoints=document.getElementById("output-codepoints"),outputUtf8=document.getElementById("output-utf8"),outputUtf16=document.getElementById("output-utf16"),outputUtf32=document.getElementById("output-utf32"),specialCharMap={" ":"SPACE","	":"TAB","\n":"LF","\r":"CR"," ":"NBSP","​":"ZWSP","‌":"ZWNJ","‍":"ZWJ","️":"VS16"};function bytesToHexString(e){return!e||e.length===0?"":Array.from(e).map(e=>e.toString(16).toUpperCase().padStart(2,"0")).join(" ")}function createCharSegment(e,t){const s=document.createElement("span");s.className="char-segment";const n=document.createElement("span");specialCharMap[e]?(n.className="special-char-display",n.textContent=specialCharMap[e]):(n.className="char-display",n.textContent=e);const o=document.createElement("span");return o.className="byte-display font-mono",o.textContent=t,s.appendChild(n),s.appendChild(o),s}function updateRepresentations(){const e=textInput.value,t=e.length>0;if(document.getElementById("main-body").dataset.hasInput=t,outputDisplays.forEach(e=>e.innerHTML=""),!t)return;for(const t of e){const n=t.codePointAt(0),i=n.toString(16).toUpperCase().padStart(4,"0");outputCodepoints.appendChild(createCharSegment(t,`U+${i}`));const a=(new TextEncoder).encode(t);outputUtf8.appendChild(createCharSegment(t,bytesToHexString(a)));const o=[];for(let e=0;e<t.length;e++){const n=t.charCodeAt(e);o.push(n>>8),o.push(n&255)}outputUtf16.appendChild(createCharSegment(t,bytesToHexString(o)));const s=[];s.push(n>>24&255),s.push(n>>16&255),s.push(n>>8&255),s.push(n&255),outputUtf32.appendChild(createCharSegment(t,bytesToHexString(s)))}}textInput.addEventListener("input",function(){updateRepresentations();const e=new URL(window.location);e.searchParams.set("q",textInput.value),window.history.replaceState({},"",e)}),exampleButtons.forEach(e=>{e.addEventListener("click",t=>{t.preventDefault();const n=e.dataset.example;textInput.value=n,textInput.focus(),textInput.dispatchEvent(new Event("input"))})}),window.addEventListener("DOMContentLoaded",()=>{const t=new URLSearchParams(window.location.search),e=t.get("q");e!==0[0]&&(textInput.value=e),updateRepresentations()})</script></div></article></main><footer>© 2017 - 2026 <a href=mailto:weratt@gmail.com>Andy Hippo</a>
 (<a href=https://twitter.com/werat>@werat</a>)
 · Licensed under <a href=https://github.com/werat/werat.github.io/blob/main/LICENSE>MIT</a></footer><script data-goatcounter=https://werat-dev.goatcounter.com/count async src=//gc.zgo.at/count.js></script></body></html>
